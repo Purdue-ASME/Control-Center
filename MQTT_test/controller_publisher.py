@@ -1,5 +1,6 @@
 import pygame
 import time
+import json
 import paho.mqtt.client as mqtt
 
 BROKER_ADDRESS = "192.168.1.50"
@@ -30,7 +31,8 @@ try:
         pygame.event.pump()
         left_value = -1 * controller.get_axis(LEFT_STICK)
         right_value = -1 * controller.get_axis(RIGHT_STICK)
-        mqtt_client.publish(TOPIC_NAME, f"{left_value:.3f},{right_value:.3f}")
+        data = {"left": left_value, "right": right_value}
+        mqtt_client.publish(TOPIC_NAME, json.dumps(data))
         time.sleep(0.02)
 except KeyboardInterrupt:
     pass
